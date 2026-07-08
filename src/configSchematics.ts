@@ -22,6 +22,15 @@ export const configSchematics = createConfigSchematics()
     ".epub,.pdf,.txt,.md,.markdown,.text,.html,.htm",
   )
   .field(
+    "indexFolder",
+    "string",
+    {
+      displayName: "Index storage folder",
+      hint: "Where the index database is stored. Leave blank to use ~/.dive-rag.",
+    },
+    "",
+  )
+  .field(
     "embeddingBaseUrl",
     "string",
     {

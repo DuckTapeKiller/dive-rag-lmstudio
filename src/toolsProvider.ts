@@ -14,12 +14,12 @@ import { indexFolderSqlite, searchSqlite } from "./lib/sqliteStore";
 export async function toolsProvider(ctl: ToolsProviderController) {
   const config = ctl.getPluginConfig(configSchematics);
 
-  // Store the index in one fixed place (~/.dive-rag), independent of any chat
-  // working directory. Calling ctl.getWorkingDirectory() would throw when the
-  // chat has none attached ("not attached to a working directory"), so we do
-  // not depend on it.
+  // Where the index is stored: the configured "Index storage folder", else
+  // ~/.dive-rag. Independent of any chat working directory (calling
+  // ctl.getWorkingDirectory() throws when the chat has none attached).
   const dataDir = (): string => {
-    const dir = join(homedir(), ".dive-rag");
+    const configured = config.get("indexFolder")?.trim();
+    const dir = configured || join(homedir(), ".dive-rag");
     mkdirSync(dir, { recursive: true });
     return dir;
   };
