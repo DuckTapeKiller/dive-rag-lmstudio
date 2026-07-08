@@ -1,7 +1,8 @@
 import { text, tool, ToolsProviderController } from "@lmstudio/sdk";
 import { z } from "zod";
 import { join } from "node:path";
-import { existsSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
+import { homedir } from "node:os";
 import { configSchematics } from "./configSchematics";
 import { EmbeddingConfig, detectEmbeddingModel, embeddingDimensionsFor } from "./lib/embeddings";
 import { ChunkingConfig } from "./lib/chunk";
@@ -12,7 +13,16 @@ import { indexFolderSqlite, searchSqlite } from "./lib/sqliteStore";
 
 export async function toolsProvider(ctl: ToolsProviderController) {
   const config = ctl.getPluginConfig(configSchematics);
-  const workDir = ctl.getWorkingDirectory();
+
+  // Store the index in one fixed place (~/.dive-rag), independent of any chat
+  // working directory. Calling ctl.getWorkingDirectory() would throw when the
+  // chat has none attached ("not attached to a working directory"), so we do
+  // not depend on it.
+  const dataDir = (): string => {
+    const dir = join(homedir(), ".dive-rag");
+    mkdirSync(dir, { recursive: true });
+    return dir;
+  };
 
   const resolveEmbeddingConfig = async (): Promise<EmbeddingConfig> => {
     const baseUrl = config.get("embeddingBaseUrl") || "http://localhost:1234";
@@ -44,10 +54,10 @@ export async function toolsProvider(ctl: ToolsProviderController) {
     if (!extension) return null;
     const binary = resolveSqliteBinary(config.get("sqlite3Path"));
     if (!binary) return null;
-    return { binary, extension, dbPath: join(workDir, "dive-rag.db") };
+    return { binary, extension, dbPath: join(dataDir(), "dive-rag.db") };
   };
 
-  const jsonIndexPath = (): string => join(workDir, "dive-rag-index.json");
+  const jsonIndexPath = (): string => join(dataDir(), "dive-rag-index.json");
   const extensionsList = (): string[] => (config.get("extensions") || "").split(",");
 
   const indexLibrary = tool({
