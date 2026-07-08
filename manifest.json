@@ -1,0 +1,7 @@
+{
+  "type": "plugin",
+  "runner": "node",
+  "owner": "ducktapekiller",
+  "name": "dive-rag",
+  "revision": 1
+}

@@ -1,0 +1,25 @@
+{
+  "name": "lms-plugin-dive-rag",
+  "version": "1.0.0",
+  "description": "Dive's local RAG as an LM Studio plugin: index a folder of documents, embed with an LM Studio embedding model, and retrieve passages via hybrid vector + keyword search fused with RRF.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "lms dev",
+    "push": "lms push",
+    "typecheck": "tsc --noEmit"
+  },
+  "author": "DuckTapeKiller",
+  "license": "MIT",
+  "dependencies": {
+    "@lmstudio/sdk": "1.4.0",
+    "cheerio": "^1.2.0",
+    "pdfjs-dist": "^3.11.174",
+    "yauzl": "^3.4.0",
+    "zod": "3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.8",
+    "@types/yauzl": "^2.10.3",
+    "typescript": "^5.5.4"
+  }
+}
