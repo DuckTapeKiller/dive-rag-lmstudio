@@ -53,9 +53,10 @@ terms, cross-lingual weighting, metadata/heading bonuses).
 - **Vector dimensions** — Matryoshka truncation (nomic); 0 keeps native.
 - **Passages to retrieve** — result count.
 - **Chunk sizes** — target / overlap / min / max characters.
-- **sqlite-vec extension path** — path to `vec0.dylib`/`.so`/`.dll`. Set this to
-  enable the sqlite-vec backend. (On this machine Dive uses
-  `~/sqlite-vec-env/.../sqlite_vec/vec0.dylib`.)
+- **sqlite-vec extension path** — path to the sqlite-vec loadable extension
+  (`vec0.dylib`/`.so`/`.dll`). Set this to enable the sqlite-vec backend. If you
+  installed sqlite-vec via pip it is typically under the package's
+  `site-packages/sqlite_vec/` directory.
 - **sqlite3 binary path** — a sqlite3 that allows loadable extensions
   (Homebrew's does); blank auto-detects.
 
